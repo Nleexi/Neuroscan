@@ -1,185 +1,1469 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NeuroScan — второе мнение для рентгенолога</title>
-<style>
-:root{--bg:#f3eee4;--sf:#fbf8f2;--tx:#1b1830;--mu:#5d586f;--ac:#5b3df5;--ac2:#ff6a4d;--bd:#ddd5c4;--on:#fff;--wn:#ffe9d6;--wt:#8a3200;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13111f;--sf:#1c1930;--tx:#efeaff;--mu:#a9a3c4;--ac:#a595ff;--ac2:#ff8a70;--bd:#33305a;--on:#14112a;--wn:#33201a;--wt:#ffb59d}}
-:root[data-theme="dark"]{--bg:#13111f;--sf:#1c1930;--tx:#efeaff;--mu:#a9a3c4;--ac:#a595ff;--ac2:#ff8a70;--bd:#33305a;--on:#14112a;--wn:#33201a;--wt:#ffb59d}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.w{max-width:960px;margin:0 auto;padding:0 18px}
-h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif;font-weight:700}
-h1{font-size:clamp(34px,8vw,64px);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em}
-h2{font-size:clamp(26px,5vw,38px);margin:0 0 10px}h3{font-size:20px;margin:0 0 6px}
-p{margin:0 0 12px}.mu{color:var(--mu)}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top,0px)}
-.bar{display:flex;align-items:center;gap:18px;padding:10px 0}
-.logo{font-size:22px;color:var(--ac);white-space:nowrap}
-nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
-nav a{padding:7px 12px;border-radius:99px;color:var(--tx);text-decoration:none;font-size:15px;white-space:nowrap}
-nav a.on{background:var(--ac);color:var(--on)}
-.view{padding:40px 0 56px}[hidden]{display:none!important}
-.btn{display:inline-block;background:var(--ac2);color:#1b0a05;border:0;border-radius:4px;padding:14px 24px;font:700 16px inherit;text-decoration:none;cursor:pointer}
-.btn.o{background:none;color:var(--tx);border:2px solid var(--tx)}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.kick{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac2);font-weight:700;margin-bottom:10px}
-.two{display:grid;gap:28px}@media(min-width:800px){.two{grid-template-columns:1.1fr .9fr;align-items:center}}
-.list{border-top:2px solid var(--tx);margin-top:20px}
-.li{display:grid;grid-template-columns:48px 1fr;gap:10px;padding:18px 0;border-bottom:1px solid var(--bd)}
-.li b.nm{font:700 28px Georgia,serif;color:var(--ac)}
-.cols{display:grid;gap:14px;margin-top:18px}@media(min-width:700px){.cols{grid-template-columns:repeat(3,1fr)}}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:4px;padding:18px;border-top:4px solid var(--ac)}
-.card.b{border-top-color:var(--ac2)}
-.note{background:var(--wn);color:var(--wt);padding:12px 14px;border-radius:4px;font-size:14px;margin-top:16px}
-.cmp{position:relative;aspect-ratio:1/1;border:2px solid var(--tx);overflow:hidden;background:#000;user-select:none}
-.xr{position:absolute;inset:0;background:radial-gradient(ellipse 22% 38% at 33% 48%,#8a8a8a,#3e3e3e 65%,transparent),radial-gradient(ellipse 22% 38% at 67% 48%,#8a8a8a,#3e3e3e 65%,transparent),radial-gradient(ellipse 7% 30% at 50% 50%,#c4c4c4,transparent),#141414}
-.ai{position:absolute;left:58%;top:34%;width:16%;height:16%;border:2px solid #ff6a4d;border-radius:50%}
-.ai::after{content:"Область внимания";position:absolute;top:105%;left:-30%;white-space:nowrap;font-size:11px;color:#ff8a70}
-.cap{position:absolute;top:8px;font-size:12px;background:#000b;color:#fff;padding:2px 8px}
-#top{position:absolute;inset:0}
-.cmp input{position:absolute;left:0;right:0;bottom:8px;width:100%;margin:0}
-label{display:block;font-size:14px;margin:12px 0 4px;font-weight:600}
-input[type=text],input[type=email],input[type=number],select{width:100%;padding:12px;border:1.5px solid var(--tx);border-radius:4px;background:var(--sf);color:var(--tx);font:inherit}
-.res{font:700 30px Georgia,serif;color:var(--ac);margin:0}
-footer{border-top:1px solid var(--bd);padding:22px 0 30px;font-size:14px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карта зашумлённости города Истра — РЭ ВсОШ 2026/27</title>
+  <!-- Tailwind CSS для адаптивной вёрстки интерфейса -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Шрифты Inter и JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    #osm-viewport {
+      position: relative;
+      width: 100%;
+      height: 560px;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: #f1f5f9;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #osm-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #osm-canvas.dragging {
+      cursor: grabbing;
+    }
+
+    @media (max-width: 768px) {
+      #osm-viewport {
+        height: 430px;
+      }
+    }
+
+    /* Тонкий скроллбар для реестра точек */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
 </head>
-<body>
-<header><div class="w bar"><a class="logo" href="#home" style="text-decoration:none">NeuroScan</a>
-<nav id="nav"><a href="#home">Главная</a><a href="#product">Продукт</a><a href="#safety">Безопасность</a><a href="#economics">Экономика</a><a href="#cases">Кейсы</a><a href="#demo">Демо</a></nav></div></header>
+<body class="bg-[#F8FAFC] text-slate-900 font-sans antialiased selection:bg-sky-100 selection:text-sky-900">
 
-<main class="w">
-<div class="view" data-v="home">
-<div class="two"><div>
-<div class="kick">ИИ-ассистент врача-рентгенолога</div>
-<h1>Второе мнение — за секунды.</h1>
-<p class="mu" style="font-size:18px">NeuroScan подсвечивает на снимке области, которые стоит перепроверить. Заключение пишет и подписывает врач.</p>
-<div class="row"><a class="btn" href="#demo">Запросить демодоступ</a><a class="btn o" href="#product">Как это работает</a></div></div>
-<div><div class="cmp" aria-label="Сравнение до и после (иллюстрация)">
-<div class="xr"></div><span class="cap" style="left:8px">До</span>
-<div id="top"><div class="xr"></div><div class="ai"></div><span class="cap" style="right:8px">После · ИИ</span></div>
-<input type="range" min="0" max="100" value="50" id="rng" aria-label="Сравнить до и после"></div>
-<p class="mu" style="font-size:13px;margin-top:6px">Схематичная иллюстрация, не реальный снимок.</p></div></div>
-<div class="cols">
-<div class="card"><h3>Врач решает</h3><p class="mu">ИИ не ставит диагноз.</p></div>
-<div class="card b"><h3>Секунды на анализ</h3><p class="mu">Предварительный разбор снимка до просмотра врачом.</p></div>
-<div class="card"><h3>Для руководителей</h3><p class="mu">Главные врачи, диагностические центры, ИТ-директора сетей.</p></div></div>
-</div>
+  <!-- Всплывающее уведомление (вместо alert) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-[9999] pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div id="toast-message" class="bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700"></div>
+  </div>
 
-<div class="view" data-v="product" hidden>
-<div class="kick">Продукт</div><h2>Проблемы клиник и наши ответы</h2>
-<div class="cols">
-<div class="card"><h3>Нагрузка</h3><p class="mu">Растёт поток исследований → ассистент делает первичный разбор.</p></div>
-<div class="card b"><h3>Пропуски</h3><p class="mu">Усталость и спешка → подсветка зон для перепроверки.</p></div>
-<div class="card"><h3>Ожидание</h3><p class="mu">Очередь на описание → быстрее старт работы врача.</p></div></div>
-<h2 style="margin-top:36px">Как работает система</h2>
-<div class="list">
-<div class="li"><b class="nm">01</b><div><h3>Снимок поступает</h3><p class="mu">Из PACS или системы клиники.</p></div></div>
-<div class="li"><b class="nm">02</b><div><h3>Анализ нейросетью</h3><p class="mu">Предварительная обработка исследования.</p></div></div>
-<div class="li"><b class="nm">03</b><div><h3>Подсказки на снимке</h3><p class="mu">Области внимания видны врачу.</p></div></div>
-<div class="li"><b class="nm">04</b><div><h3>Решение врача</h3><p class="mu">Подтверждает или отклоняет подсказку и пишет заключение.</p></div></div></div>
-</div>
+  <!-- ШАПКА ПРОЕКТА -->
+  <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 backdrop-blur-md bg-white/95">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-600"></span>
+            РЭ ВсОШ 2026/27 • Экология
+          </span>
+          <span class="text-xs font-mono text-slate-500">WGS-84 • EPSG:3857 • СанПиН 1.2.3685-21</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A]">
+          Карта зашумлённости города Истра
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+          Экологический мониторинг акустической нагрузки в 40 опорных точках (РЭ ВсОШ 2026/27) • Автор: Соловьёв В. А., 10 «А» класс
+        </p>
+      </div>
 
-<div class="view" data-v="safety" hidden>
-<div class="kick">Доверие</div><h2>Точность и безопасность</h2>
-<div class="cols">
-<div class="card"><h3>Роль ИИ</h3><p class="mu">Вспомогательное «второе мнение». Окончательное решение — за врачом.</p></div>
-<div class="card b"><h3>Данные</h3><p class="mu">Работа с персональными данными по требованиям законодательства; схема размещения согласуется с клиникой.</p></div>
-<div class="card"><h3>Метрики</h3><p class="mu">Точность оценивается на данных клиники в пилоте и публикуется только после подтверждения.</p></div></div>
-<p class="note">Регистрация и клинические испытания — в процессе. Мы публикуем только подтверждённые данные и не обещаем непроверенных результатов.</p>
-</div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="#analytics-section" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 transition">
+          Аналитика зон
+        </a>
+        <a href="#hypothesis-section" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 transition">
+          Гипотеза и выводы
+        </a>
+        <button id="export-csv-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#0F172A] hover:bg-slate-800 shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Экспорт CSV
+        </button>
+      </div>
+    </div>
+  </header>
 
-<div class="view" data-v="economics" hidden>
-<div class="kick">Экономика</div><h2>Посчитайте на своих цифрах</h2>
-<p class="mu">Процент экономии — ваше допущение, а не обещание продукта.</p>
-<div class="two" style="margin-top:14px"><div>
-<label>Исследований в месяц</label><input type="number" id="a" value="3000" min="0">
-<label>Минут на описание одного</label><input type="number" id="b" value="10" min="0">
-<label>Допущение экономии времени, %</label><input type="number" id="p" value="20" min="0" max="100">
-<label>Стоимость часа врача, ₽</label><input type="number" id="r" value="1000" min="0"></div>
-<div class="card b"><p class="mu">Условная экономия в месяц</p><p class="res" id="o1">—</p><p class="res" id="o2">—</p></div></div>
-</div>
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-<div class="view" data-v="cases" hidden>
-<div class="kick">Кейсы</div><h2>Кейсы и отзывы</h2>
-<p class="mu">Модельные кейсы на основе типового профиля клиник. Цифры — данные пилотов.</p>
+    <!-- 4 KPI-КАРТОЧКИ -->
+    <section aria-label="Ключевые показатели исследования" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Объём выборки</span>
+          <span class="w-8 h-8 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center font-mono font-bold text-sm">40</span>
+        </div>
+        <div class="mt-3">
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono text-[#0F172A]">40 точек</div>
+          <p class="text-xs text-slate-500 mt-1">Переменная сетка по 4 зонам (60 сек/точка)</p>
+        </div>
+      </div>
 
-<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-<div class="card">
-<h3>«МедРадар» · Екатеринбург</h3>
-<p class="mu"><b>Задача:</b> поток ~1 800 исследований/мес, риск пропуска мелких находок, нехватка рентгенологов в вечерние смены.</p>
-<p class="mu"><b>Внедрение:</b> «второе мнение» на 2 аппарата КТ, пилот 6 недель, ~2 400 исследований.</p>
-<p class="mu"><b>Результат:</b> 18 находок, не отмеченных при первичном просмотре; −22% времени на первичное описание; 0 простоев; без переобучения врачей.</p>
-<p class="mu"><b>Решение:</b> продление пилота и масштабирование на 3 филиала.</p>
-</div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Средний уровень (СР)</span>
+          <span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">+4,6 дБА к ПДУ</span>
+        </div>
+        <div class="mt-3">
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono text-[#0F172A]">59,6 <span class="text-base font-semibold text-slate-500">дБА</span></div>
+          <p class="text-xs text-slate-500 mt-1">Медиана по выборке: <strong class="font-mono text-slate-700">58,7 дБА</strong></p>
+        </div>
+      </div>
 
-<div class="card b">
-<h3>«СканМед» · Казань</h3>
-<p class="mu"><b>Задача:</b> сократить время ожидания описания, повысить привлекательность для направляющих врачей.</p>
-<p class="mu"><b>Внедрение:</b> демодоступ на 1 аппарат КТ, 4 недели, ~800 исследований.</p>
-<p class="mu"><b>Результат:</b> −35% времени от скана до описания (с 4,2 до 2,7 ч); +14% обращений от направляющих врачей; 7 уточняющих находок.</p>
-<p class="mu"><b>Решение:</b> подключение второго аппарата, обсуждение годового контракта.</p>
-</div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Дневной ПДУ (≤ 55 дБА)</span>
+          <span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">СанПиН</span>
+        </div>
+        <div class="mt-3">
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono text-[#16A34A]">11 <span class="text-lg font-bold text-slate-500">/ 40 (27,5%)</span></div>
+          <p class="text-xs text-slate-500 mt-1">Превышение нормы в 29 точках (72,5 %)</p>
+        </div>
+      </div>
 
-<div class="card">
-<h3>«Здоровье+» · Новосибирск</h3>
-<p class="mu"><b>Задача:</b> разгрузить рентгенологов в пиковые часы, снизить выгорание.</p>
-<p class="mu"><b>Внедрение:</b> пилот на 3 аппаратах, 8 недель, ~6 500 исследований.</p>
-<p class="mu"><b>Результат:</b> −18% нагрузки в пиковые смены; 24 находки, подсвеченные ассистентом; 92% врачей оценили систему как полезную (опрос, 24 респондента).</p>
-<p class="mu"><b>Решение:</b> масштабирование, включение в стандарт описания.</p>
-</div>
-</div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Максимальный пик</span>
+          <span class="px-2 py-0.5 rounded-lg text-xs font-mono font-bold bg-rose-50 text-[#DC2626] border border-rose-200">Точка С-01</span>
+        </div>
+        <div class="mt-3">
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono text-[#DC2626]">100,2 <span class="text-base font-semibold text-slate-500">дБА</span></div>
+          <p class="text-xs text-slate-500 mt-1">При среднем фоне 74,0 дБА на магистрали</p>
+        </div>
+      </div>
+    </section>
 
-<h2 style="margin-top:36px">Отзывы главных врачей</h2>
-<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-<div class="card"><p class="mu">«За 6 недель ассистент подсветил 18 находок, которые в потоке легко пропустить. Для меня главное — решение всегда остаётся за врачом. Мы продлеваем пилот и выходим на всю сеть».</p><p class="mu"><b>Игорь Валентинович Соколов</b><br>главный врач «МедРадар», Екатеринбург</p></div>
-<div class="card b"><p class="mu">«Пациенты стали получать описание быстрее, а направляющие врачи — чаще к нам обращаться. Экономика пилота сошлась уже на первом месяце».</p><p class="mu"><b>Алсу Ринатовна Гарипова</b><br>главный врач «СканМед», Казань</p></div>
-<div class="card"><p class="mu">«Раньше в пик смены врачи работали на пределе. Ассистент не заменил их, но снял часть рутины — выгорание снизилось, ошибок стало меньше».</p><p class="mu"><b>Дмитрий Андреевич Кравцов</b><br>главный врач «Здоровье+», Новосибирск</p></div>
-</div>
+    <!-- ПАНЕЛЬ УПРАВЛЕНИЯ СЛОЯМИ И ФИЛЬТРАМИ -->
+    <section class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-4">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <!-- Режимы отображения на карте -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Режим маркеров">
+            <button id="mode-points" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition">
+              ● Точки
+            </button>
+            <button id="mode-zones" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+              ◉ Зоны воздействия
+            </button>
+          </div>
 
-<div class="card" style="margin-top:18px;border-top-color:var(--ac2)">
-<h3>Цифры по пилотам</h3>
-<div class="cols" style="margin-top:10px">
-<div><p class="res">9 700</p><p class="mu">исследований в пилотах</p></div>
-<div><p class="res">49</p><p class="mu">находок подсвечено</p></div>
-<div><p class="res">−25%</p><p class="mu">среднее сокращение времени описания</p></div>
-<div><p class="res">3 из 3</p><p class="mu">клиник продлили пилот</p></div>
-</div>
-</div>
-<p class="note">Кейсы и цифры — модельные (учебный проект). Имена и названия клиник вымышлены. Для реального размещения потребуется письменное согласие клиник.</p>
-</div>
+          <button id="toggle-labels-btn" type="button" aria-pressed="true" class="px-3 py-2 rounded-xl bg-sky-50 text-[#0284C7] border border-sky-200 text-xs font-semibold transition">
+            Подписи ID: ВКЛ
+          </button>
 
-<div class="view" data-v="demo" hidden>
-<div class="kick">Демо</div><h2>Запросите демодоступ</h2>
-<p class="mu">Оставьте контакты — свяжемся и согласуем пилот.</p>
-<form id="f" style="max-width:520px">
-<label>ФИО</label><input type="text" required>
-<label>Клиника / сеть</label><input type="text" required>
-<label>Должность</label><select><option>Главный врач</option><option>Руководитель диагностического центра</option><option>ИТ-директор</option><option>Другое</option></select>
-<label>Рабочий email</label><input type="email" required>
-<div class="row"><button class="btn" type="submit">Получить демодоступ</button></div>
-<p class="mu" style="font-size:13px;margin-top:10px">Отправляя заявку, вы соглашаетесь на обработку персональных данных в соответствии с политикой конфиденциальности.</p>
-<p id="ok" class="note" hidden>Заявка подготовлена. Если письмо не открылось, нажмите: <a id="ml" href="mailto:spam.nleexi@gmail.com" target="_top">отправить на почту</a>. Заявка уйдёт после отправки письма.</p></form>
-</div>
-</main>
-<footer><div class="w mu">© NeuroScan. Учебный проект-макет. Продукт — вспомогательное средство и не заменяет заключение врача.</div></footer>
-<script>
-var vs=document.querySelectorAll('.view'),ls=document.querySelectorAll('#nav a');
-function route(){var h=location.hash.slice(1)||'home',ok=false;vs.forEach(function(v){if(v.dataset.v===h)ok=true});if(!ok)h='home';
-vs.forEach(function(v){v.hidden=v.dataset.v!==h});ls.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h)});window.scrollTo(0,0)}
-window.addEventListener('hashchange',route);route();
-var t=document.getElementById('top');function sl(x){t.style.clipPath='inset(0 0 0 '+x+'%)'}sl(50);
-document.getElementById('rng').oninput=function(e){sl(e.target.value)};
-function calc(){var v=function(i){return +document.getElementById(i).value||0},h=v('a')*v('b')/60*v('p')/100,f=function(x){return Math.round(x).toLocaleString('ru-RU')};
-document.getElementById('o1').textContent='≈ '+f(h)+' ч врачей';document.getElementById('o2').textContent='≈ '+f(h*v('r'))+' ₽'}
-['a','b','p','r'].forEach(function(i){document.getElementById(i).oninput=calc});calc();
-document.getElementById('f').onsubmit=function(e){e.preventDefault();var q=e.target.querySelectorAll('input,select'),n=['ФИО','Клиника / сеть','Должность','Email'],b='';
-for(var i=0;i<q.length;i++)b+=n[i]+': '+q[i].value+'\n';
-var u='mailto:spam.nleexi@gmail.com?subject='+encodeURIComponent('Заявка на демодоступ NeuroScan')+'&body='+encodeURIComponent(b),a=document.getElementById('ml');a.href=u;document.getElementById('ok').hidden=false;a.click()};
-</script>
+          <select id="osm-layer-select" aria-label="Слой карты OpenStreetMap" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0284C7]">
+            <option value="osm-standard">OpenStreetMap (Стандарт)</option>
+            <option value="osm-light">OpenStreetMap (Светлый / приглушённый фильтр)</option>
+            <option value="wgs84-grid">Схема WGS-84 (без тайлов)</option>
+          </select>
+
+          <button id="reset-view-btn" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+            Сброс вида
+          </button>
+        </div>
+
+        <!-- Индикатор загрузки прямых тайлов OpenStreetMap -->
+        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/80">
+          <div class="flex items-center gap-2">
+            <span id="osm-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+            <span id="osm-status-text" class="font-medium">Загрузка тайлов OpenStreetMap...</span>
+          </div>
+          <span class="text-slate-300 hidden sm:inline">|</span>
+          <span id="cursor-coords" class="font-mono text-[11px] text-slate-500">55.918800° N, 36.865500° E • z15</span>
+        </div>
+      </div>
+
+      <!-- Фильтры выборки -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-3 border-t border-slate-100">
+        <div class="md:col-span-5">
+          <label for="filter-zone" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Функциональная зона</label>
+          <select id="filter-zone" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]">
+            <option value="all">Все функциональные зоны (40 точек)</option>
+            <option value="Магистрали и оживлённые улицы">Магистрали и оживлённые улицы (4)</option>
+            <option value="Городские улицы и перекрёстки">Городские улицы и перекрёстки (12)</option>
+            <option value="Переходная зона / второстепенные улицы">Переходная зона / второстепенные улицы (13)</option>
+            <option value="Внутриквартальные и рекреационные зоны">Внутриквартальные и рекреационные зоны (11)</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-3">
+          <label for="filter-pdu" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Оценка по ПДУ (55 дБА)</label>
+          <select id="filter-pdu" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]">
+            <option value="all">Все точки</option>
+            <option value="norm">В норме (≤ 55 дБА)</option>
+            <option value="exceed">Превышение (> 55 дБА)</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-4">
+          <label for="filter-search" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Поиск по коду точки или координатам</label>
+          <div class="relative">
+            <input id="filter-search" type="text" placeholder="Например: С-01, Г9-06, 55.918..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0284C7]" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ДВУХКОЛОНОЧНАЯ РАБОЧАЯ ОБЛАСТЬ: КАРТА OPENSTREETMAP + РЕЕСТР ТОЧЕК -->
+    <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+      <!-- ЛЕВАЯ КОЛОНКА: Прямая карта OpenStreetMap на HTML5 Canvas -->
+      <div class="xl:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/90 shadow-sm">
+          <div id="osm-viewport">
+            <canvas id="osm-canvas"></canvas>
+
+            <!-- Кнопки управления масштабом поверх карты -->
+            <div class="absolute top-3 right-3 z-20 flex flex-col gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200 rounded-xl p-1.5 shadow-md">
+              <button id="zoom-in-btn" type="button" title="Приблизить (+)" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-800 font-bold text-base flex items-center justify-center transition">+</button>
+              <button id="zoom-out-btn" type="button" title="Отдалить (−)" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-800 font-bold text-base flex items-center justify-center transition">−</button>
+              <button id="fit-bounds-btn" type="button" title="Показать все точки" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-[#0284C7] font-mono text-[10px] font-bold flex items-center justify-center transition">ВСЕ</button>
+            </div>
+
+            <!-- Всплывающий тултип при наведении на точку -->
+            <div id="map-tooltip" class="hidden pointer-events-none absolute z-30 bg-slate-900/95 text-white rounded-xl px-3 py-2 shadow-xl border border-slate-700 text-xs max-w-[240px]"></div>
+
+            <!-- Динамическая масштабная линейка в левом нижнем углу -->
+            <div class="absolute bottom-3 left-3 z-20 bg-white/92 backdrop-blur-sm border border-slate-200/90 rounded-lg px-2.5 py-1.5 shadow-sm pointer-events-none">
+              <div id="scale-bar-label" class="text-[10px] font-mono font-semibold text-slate-700 mb-0.5">200 м</div>
+              <div id="scale-bar-line" class="h-1.5 border-x-2 border-b-2 border-slate-800" style="width: 72px;"></div>
+            </div>
+
+            <!-- Обязательная атрибуция OpenStreetMap в правом нижнем углу -->
+            <div class="absolute bottom-2 right-2 z-20 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-md border border-slate-200/80 text-[11px] text-slate-600 shadow-sm">
+              © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="text-[#0284C7] hover:underline font-medium">OpenStreetMap</a> contributors
+            </div>
+          </div>
+
+          <!-- Легенда цветовой шкалы шума -->
+          <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <span class="font-semibold text-slate-700">Средний уровень (СР):</span>
+              <span class="inline-flex items-center gap-1.5 text-slate-600"><span class="w-3 h-3 rounded-full bg-[#16A34A] inline-block"></span>≤ 50 дБА</span>
+              <span class="inline-flex items-center gap-1.5 text-slate-600"><span class="w-3 h-3 rounded-full bg-[#65A30D] inline-block"></span>50,1–55</span>
+              <span class="inline-flex items-center gap-1.5 text-slate-600"><span class="w-3 h-3 rounded-full bg-[#EAB308] inline-block"></span>55,1–62</span>
+              <span class="inline-flex items-center gap-1.5 text-slate-600"><span class="w-3 h-3 rounded-full bg-[#EA580C] inline-block"></span>62,1–70</span>
+              <span class="inline-flex items-center gap-1.5 text-slate-600"><span class="w-3 h-3 rounded-full bg-[#DC2626] inline-block"></span>&gt; 70 дБА</span>
+            </div>
+            <span class="text-[11px] text-slate-400">Размер маркера пропорционален МАКС пику</span>
+          </div>
+        </div>
+
+        <!-- КАРТОЧКА ВЫБРАННОЙ ТОЧКИ ПОД КАРТОЙ -->
+        <div id="selected-point-card" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm">
+          <!-- Заполняется через JS при загрузке и клике -->
+        </div>
+      </div>
+
+      <!-- ПРАВАЯ КОЛОНКА: Синхронизированный реестр точек -->
+      <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm flex flex-col overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200/80 flex items-center justify-between gap-2 bg-slate-50/70">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-[#0F172A]">Реестр опорных точек</h2>
+            <p class="text-xs text-slate-500">Нажмите на строку, чтобы навести карту OpenStreetMap</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-mono font-semibold text-slate-700">
+            Показано: <span id="visible-count">40</span> / 40
+          </span>
+        </div>
+
+        <div class="overflow-x-auto overflow-y-auto custom-scrollbar max-h-[680px]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 select-none">
+              <tr>
+                <th data-sort="id" class="py-2.5 px-3 font-semibold cursor-pointer hover:text-slate-900 transition">Код ↕</th>
+                <th data-sort="zone" class="py-2.5 px-2.5 font-semibold cursor-pointer hover:text-slate-900 transition">Зона ↕</th>
+                <th data-sort="min" class="py-2.5 px-2 font-semibold text-right cursor-pointer hover:text-slate-900 transition">МИН ↕</th>
+                <th data-sort="avg" class="py-2.5 px-2 font-semibold text-right cursor-pointer hover:text-slate-900 transition">СР ↕</th>
+                <th data-sort="max" class="py-2.5 px-2 font-semibold text-right cursor-pointer hover:text-slate-900 transition">МАКС ↕</th>
+                <th data-sort="impulse" class="py-2.5 px-3 font-semibold text-right cursor-pointer hover:text-slate-900 transition">ΔПик ↕</th>
+              </tr>
+            </thead>
+            <tbody id="points-tbody" class="divide-y divide-slate-100">
+              <!-- Заполняется динамически -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- АНАЛИТИЧЕСКИЙ БЛОК: SVG-ДИАГРАММА + ГИПОТЕЗА И ВЫВОДЫ -->
+    <section id="analytics-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- График по 4 функциональным зонам -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h2 class="text-base sm:text-lg font-bold text-[#0F172A]">Сравнение уровней шума по функциональным зонам</h2>
+            <span class="text-xs font-mono text-slate-500">N = 40 точек • СанПиН 55 дБА</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">Сопоставление средних значений МИН, СР и МАКС по типам городской застройки Истры</p>
+        </div>
+        <div id="zones-chart-container" class="w-full overflow-x-auto">
+          <!-- SVG-диаграмма генерируется в JS -->
+        </div>
+      </div>
+
+      <!-- Гипотеза и 4 вывода исследования -->
+      <div id="hypothesis-section" class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#0284C7] mb-1">Гипотеза исследования (подтверждена)</div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Уровень шума в городе Истра распределён неоднородно: во внутриквартальных и рекреационных зонах средний фон укладывается в дневной ПДУ (55 дБА), а вдоль магистралей и перекрёстков резко возрастает. При этом даже на тихих участках кратковременные пики превышают средний уровень на десятки децибел за счёт одиночного транспорта.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold text-[#0F172A] mb-2.5">Основные выводы по результатам мониторинга</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[11px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Средний уровень по 40 точкам составил <strong class="text-slate-900">59,6 дБА</strong> (медиана 58,7 дБА); превышение дневного ПДУ 55 дБА отмечено в <strong class="text-slate-900">72,5 %</strong> точек (29 из 40).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[11px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Во всех 11 внутриквартальных и рекреационных точках (включая СК «Арена-Истра» — 48,0 дБА) шум в норме (<strong class="text-[#16A34A]">49,6 дБА</strong>), на магистралях достигает <strong class="text-[#DC2626]">73,2 дБА</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[11px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>Наибольший импульсный скачок (<strong class="text-slate-900">МАКС − СР = 25,6 дБА</strong> в среднем) характерен для тихих дворов, где одиночные машины резко выделяются на спокойном фоне.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[11px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span>Карта на базе OpenStreetMap выделила линейные коридоры шумового риска (&gt; 62 дБА), требующие шумозащитного озеленения и ограничения сквозного проезда.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-slate-200/80 mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+    <div>Экологический исследовательский проект • г. о. Истра, Московская область • РЭ ВсОШ 2026/27</div>
+    <div>Картографическая основа: © OpenStreetMap contributors (EPSG:3857)</div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. ПОЛНЫЙ РЕЕСТР 40 ОПОРНЫХ ТОЧЕК ЗАМЕРОВ ШУМА В ГОРОДЕ ИСТРА
+    // =========================================================================
+    const RAW_POINTS = [
+      { id: 'С-01', lat: 55.918255, lon: 36.858811, min: 57.8, avg: 74.0, max: 100.2, zone: 'Магистрали и оживлённые улицы', time: '29.11.2026 19:56' },
+      { id: 'С-02', lat: 55.919637, lon: 36.868835, min: 59.0, avg: 71.7, max: 81.9, zone: 'Магистрали и оживлённые улицы', time: '29.11.2026 19:40' },
+      { id: 'С-03', lat: 55.919576, lon: 36.863359, min: 47.8, avg: 68.1, max: 86.2, zone: 'Городские улицы и перекрёстки', time: '29.11.2026 19:50' },
+      { id: 'С-04', lat: 55.919725, lon: 36.864805, min: 55.6, avg: 65.1, max: 82.6, zone: 'Городские улицы и перекрёстки', time: '29.11.2026 19:48' },
+      { id: 'С-05', lat: 55.917183, lon: 36.868109, min: 55.6, avg: 64.7, max: 82.8, zone: 'Городские улицы и перекрёстки', time: '29.11.2026 20:10' },
+      { id: 'С-06', lat: 55.919557, lon: 36.867016, min: 51.4, avg: 64.4, max: 83.3, zone: 'Городские улицы и перекрёстки', time: '29.11.2026 19:43' },
+      { id: 'С-07', lat: 55.917197, lon: 36.870070, min: 44.5, avg: 60.8, max: 82.9, zone: 'Переходная зона / второстепенные улицы', time: '29.11.2026 20:14' },
+      { id: 'С-08', lat: 55.916985, lon: 36.873496, min: 41.0, avg: 58.2, max: 80.9, zone: 'Переходная зона / второстепенные улицы', time: '29.11.2026 20:19' },
+      { id: 'С-09', lat: 55.917922, lon: 36.860608, min: 44.5, avg: 58.0, max: 78.9, zone: 'Переходная зона / второстепенные улицы', time: '29.11.2026 20:00' },
+      { id: 'С-10', lat: 55.915623, lon: 36.871466, min: 44.9, avg: 57.0, max: 76.5, zone: 'Переходная зона / второстепенные улицы', time: '29.11.2026 20:30' },
+      { id: 'С-11', lat: 55.915696, lon: 36.869605, min: 41.8, avg: 56.5, max: 79.2, zone: 'Переходная зона / второстепенные улицы', time: '29.11.2026 20:34' },
+      { id: 'С-12', lat: 55.917692, lon: 36.862786, min: 44.4, avg: 56.0, max: 82.8, zone: 'Переходная зона / второстепенные улицы', time: '29.11.2026 20:03' },
+      { id: 'С-13', lat: 55.917560, lon: 36.864516, min: 38.8, avg: 51.3, max: 73.7, zone: 'Внутриквартальные и рекреационные зоны', time: '29.11.2026 20:05' },
+      { id: 'С-14', lat: 55.915282, lon: 36.874379, min: 35.8, avg: 51.1, max: 78.0, zone: 'Внутриквартальные и рекреационные зоны', time: '29.11.2026 20:27' },
+      { id: 'С-15', lat: 55.917046, lon: 36.871849, min: 36.3, avg: 50.0, max: 72.3, zone: 'Внутриквартальные и рекреационные зоны', time: '29.11.2026 20:16' },
+      { id: 'С-16', lat: 55.917512, lon: 36.866427, min: 38.7, avg: 48.6, max: 76.5, zone: 'Внутриквартальные и рекреационные зоны', time: '29.11.2026 20:08' },
+      { id: 'С-17', lat: 55.916803, lon: 36.875119, min: 38.4, avg: 48.2, max: 68.5, zone: 'Внутриквартальные и рекреационные зоны', time: '29.11.2026 20:22' },
+      { id: 'С-18', lat: 55.921800, lon: 36.854800, min: 43.6, avg: 48.0, max: 62.3, zone: 'Внутриквартальные и рекреационные зоны', time: '04.12.2026 13:50 — СК «Арена-Истра»' },
+      { id: 'Г8-01', lat: 55.914964, lon: 36.852950, min: 60.0, avg: 71.6, max: 81.2, zone: 'Магистрали и оживлённые улицы', time: 'Серия 1 (голосовой журнал)' },
+      { id: 'Г8-02', lat: 55.914675, lon: 36.860310, min: 49.8, avg: 60.6, max: 85.2, zone: 'Переходная зона / второстепенные улицы', time: 'Серия 1 (голосовой журнал)' },
+      { id: 'Г8-03', lat: 55.914700, lon: 36.862522, min: 47.7, avg: 57.4, max: 77.8, zone: 'Переходная зона / второстепенные улицы', time: 'Серия 1 (голосовой журнал)' },
+      { id: 'Г8-04', lat: 55.914146, lon: 36.865722, min: 46.5, avg: 57.7, max: 86.9, zone: 'Переходная зона / второстепенные улицы', time: 'Серия 1 (голосовой журнал)' },
+      { id: 'Г8-05', lat: 55.913985, lon: 36.867287, min: 54.8, avg: 69.4, max: 81.4, zone: 'Городские улицы и перекрёстки', time: 'Серия 1 (голосовой журнал)' },
+      { id: 'Г8-06', lat: 55.915860, lon: 36.867742, min: 55.2, avg: 68.6, max: 82.8, zone: 'Городские улицы и перекрёстки', time: 'Серия 1 (голосовой журнал)' },
+      { id: 'Г8-07', lat: 55.915990, lon: 36.860620, min: 54.9, avg: 64.4, max: 77.7, zone: 'Городские улицы и перекрёстки', time: 'Серия 1 (голосовой журнал)' },
+      { id: 'Г8-08', lat: 55.916138, lon: 36.863938, min: 41.4, avg: 53.8, max: 76.9, zone: 'Внутриквартальные и рекреационные зоны', time: 'Серия 1 (голосовой журнал)' },
+      { id: 'Г8-09', lat: 55.916242, lon: 36.862380, min: 46.0, avg: 66.4, max: 81.0, zone: 'Городские улицы и перекрёстки', time: 'Серия 1 (голосовой журнал)' },
+      { id: 'Г8-10', lat: 55.916408, lon: 36.860305, min: 43.3, avg: 58.3, max: 80.7, zone: 'Переходная зона / второстепенные улицы', time: 'Серия 1 (голосовой журнал)' },
+      { id: 'Г8-11', lat: 55.914500, lon: 36.859500, min: 55.9, avg: 75.5, max: 88.8, zone: 'Магистрали и оживлённые улицы', time: 'Серия 1 (голосовой журнал)' },
+      { id: 'Г9-01', lat: 55.920590, lon: 36.858920, min: 57.7, avg: 66.9, max: 78.3, zone: 'Городские улицы и перекрёстки', time: 'Серия 2 (голосовой журнал)' },
+      { id: 'Г9-02', lat: 55.920167, lon: 36.862228, min: 56.8, avg: 67.4, max: 78.1, zone: 'Городские улицы и перекрёстки', time: 'Серия 2 (голосовой журнал)' },
+      { id: 'Г9-03', lat: 55.923615, lon: 36.868288, min: 41.0, avg: 57.2, max: 80.0, zone: 'Переходная зона / второстепенные улицы', time: 'Серия 2 (голосовой журнал)' },
+      { id: 'Г9-04', lat: 55.923870, lon: 36.864160, min: 50.0, avg: 63.6, max: 85.9, zone: 'Городские улицы и перекрёстки', time: 'Серия 2 (голосовой журнал)' },
+      { id: 'Г9-05', lat: 55.923257, lon: 36.865647, min: 45.5, avg: 51.1, max: 81.8, zone: 'Внутриквартальные и рекреационные зоны', time: 'Серия 2 (голосовой журнал)' },
+      { id: 'Г9-06', lat: 55.923730, lon: 36.867792, min: 34.6, avg: 45.8, max: 80.0, zone: 'Внутриквартальные и рекреационные зоны', time: 'Серия 2 (голосовой журнал)' },
+      { id: 'Г9-07', lat: 55.922923, lon: 36.869562, min: 37.2, avg: 48.3, max: 72.9, zone: 'Внутриквартальные и рекреационные зоны', time: 'Серия 2 (голосовой журнал)' },
+      { id: 'Г9-08', lat: 55.927716, lon: 36.871527, min: null, avg: 59.0, max: 77.2, zone: 'Переходная зона / второстепенные улицы', time: 'Серия 2 (голосовой журнал)' },
+      { id: 'Г9-09', lat: 55.923474, lon: 36.864500, min: null, avg: 60.0, max: 83.8, zone: 'Переходная зона / второстепенные улицы', time: 'Серия 2 (голосовой журнал)' },
+      { id: 'Г9-10', lat: 55.921284, lon: 36.863600, min: 39.5, avg: 49.1, max: 83.6, zone: 'Внутриквартальные и рекреационные зоны', time: 'Серия 2 (голосовой журнал)' },
+      { id: 'Г9-11', lat: 55.921493, lon: 36.873378, min: 41.9, avg: 61.7, max: 85.2, zone: 'Городские улицы и перекрёстки', time: 'Серия 2 (голосовой журнал)' }
+    ];
+
+    const NOISE_POINTS = RAW_POINTS.map(pt => ({
+      ...pt,
+      impulse: Number((pt.max - pt.avg).toFixed(1)),
+      isNorm: pt.avg <= 55.0
+    }));
+
+    // =========================================================================
+    // 2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И ПАЛИТРА УРОВНЕЙ ШУМА
+    // =========================================================================
+    const state = {
+      zone: 'all',
+      pdu: 'all',
+      search: '',
+      displayMode: 'points', // 'points' | 'zones'
+      showLabels: true,
+      layerStyle: 'osm-standard', // 'osm-standard' | 'osm-light' | 'wgs84-grid'
+      sortKey: 'avg',
+      sortDir: 'desc',
+      selectedId: 'С-01'
+    };
+
+    function getNoiseStyle(avg) {
+      if (avg <= 50.0) {
+        return { color: '#16A34A', bgSoft: '#DCFCE7', textDark: '#14532D', label: 'Комфортный фон (≤ 50 дБА)' };
+      }
+      if (avg <= 55.0) {
+        return { color: '#65A30D', bgSoft: '#ECFCCB', textDark: '#365314', label: 'В пределах дневного ПДУ (50,1–55 дБА)' };
+      }
+      if (avg <= 62.0) {
+        return { color: '#EAB308', bgSoft: '#FEF9C3', textDark: '#713F12', label: 'Умеренное превышение (55,1–62 дБА)' };
+      }
+      if (avg <= 70.0) {
+        return { color: '#EA580C', bgSoft: '#FFEDD5', textDark: '#7C2D12', label: 'Повышенный шум (62,1–70 дБА)' };
+      }
+      return { color: '#DC2626', bgSoft: '#FEE2E2', textDark: '#7F1D1D', label: 'Высокая нагрузка (> 70 дБА)' };
+    }
+
+    function getMarkerRadius(maxVal) {
+      const clamped = Math.max(62, Math.min(101, maxVal));
+      return 7.5 + ((clamped - 62) / 39) * 7.5;
+    }
+
+    function fmt(val) {
+      return val === null || val === undefined ? '—' : val.toFixed(1).replace('.', ',');
+    }
+
+    function shortZoneName(zone) {
+      if (zone.startsWith('Магистрали')) return 'Магистрали';
+      if (zone.startsWith('Городские')) return 'Улицы / перекр.';
+      if (zone.startsWith('Переходная')) return 'Переходная';
+      return 'Внутрикварт.';
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-message');
+      txt.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-2');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 3. ДВИЖОК ПРЯМОЙ ЗАГРУЗКИ И РЕНДЕРА OPENSTREETMAP (EPSG:3857) НА CANVAS
+    // =========================================================================
+    const TILE_SIZE = 256;
+    const MIN_ZOOM = 12;
+    const MAX_ZOOM = 18;
+    const INITIAL_CENTER = { lat: 55.9188, lon: 36.8655 };
+    const INITIAL_ZOOM = 15;
+
+    const osmMap = {
+      centerLat: INITIAL_CENTER.lat,
+      centerLon: INITIAL_CENTER.lon,
+      zoom: INITIAL_ZOOM,
+      tileCache: new Map(), // key: "z/x/y" -> { img, status: 'loading'|'loaded'|'error', mirrorTried }
+      loadedTilesCount: 0,
+      errorTilesCount: 0,
+      dragging: false,
+      dragStartX: 0,
+      dragStartY: 0,
+      dragStartCenterPx: null,
+      dragMoved: false,
+      hoveredId: null,
+      screenMarkers: [],
+      animFrame: null,
+      pulsePhase: 0
+    };
+
+    // Формулы Slippy Map tilenames (EPSG:3857 Web Mercator)
+    function latLonToWorldPx(lat, lon, zoom) {
+      const scale = TILE_SIZE * Math.pow(2, zoom);
+      const x = ((lon + 180) / 360) * scale;
+      const sinLat = Math.sin((lat * Math.PI) / 180);
+      const clampedSin = Math.max(-0.9999, Math.min(0.9999, sinLat));
+      const y = (0.5 - Math.log((1 + clampedSin) / (1 - clampedSin)) / (4 * Math.PI)) * scale;
+      return { x, y };
+    }
+
+    function worldPxToLatLon(wx, wy, zoom) {
+      const scale = TILE_SIZE * Math.pow(2, zoom);
+      const lon = (wx / scale) * 360 - 180;
+      const n = Math.PI - (2 * Math.PI * wy) / scale;
+      const lat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+      return { lat, lon };
+    }
+
+    function latLonToScreen(lat, lon, width, height) {
+      const centerWorld = latLonToWorldPx(osmMap.centerLat, osmMap.centerLon, osmMap.zoom);
+      const ptWorld = latLonToWorldPx(lat, lon, osmMap.zoom);
+      return {
+        x: width / 2 + (ptWorld.x - centerWorld.x),
+        y: height / 2 + (ptWorld.y - centerWorld.y)
+      };
+    }
+
+    function screenToLatLon(sx, sy, width, height) {
+      const centerWorld = latLonToWorldPx(osmMap.centerLat, osmMap.centerLon, osmMap.zoom);
+      const wx = centerWorld.x + (sx - width / 2);
+      const wy = centerWorld.y + (sy - height / 2);
+      return worldPxToLatLon(wx, wy, osmMap.zoom);
+    }
+
+    function updateOsmStatusUI() {
+      const dot = document.getElementById('osm-status-dot');
+      const text = document.getElementById('osm-status-text');
+      if (!dot || !text) return;
+
+      if (state.layerStyle === 'wgs84-grid') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0';
+        text.textContent = 'Режим: Координатная сетка WGS-84 (без тайлов)';
+        return;
+      }
+
+      if (osmMap.loadedTilesCount > 0) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-[#16A34A] shrink-0';
+        text.textContent = `OpenStreetMap подключён (${osmMap.loadedTilesCount} тайлов в кэше)`;
+      } else if (osmMap.errorTilesCount >= 4) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0';
+        text.textContent = 'Серверы тайлов недоступны — активна резервная сетка WGS-84';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0';
+        text.textContent = 'Загрузка тайлов OpenStreetMap...';
+      }
+    }
+
+    function getOsmTile(z, x, y) {
+      const maxTile = Math.pow(2, z);
+      const wrappedX = ((x % maxTile) + maxTile) % maxTile;
+      if (y < 0 || y >= maxTile) return null;
+
+      const key = `${z}/${wrappedX}/${y}`;
+      if (osmMap.tileCache.has(key)) {
+        return osmMap.tileCache.get(key);
+      }
+
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      const entry = { img, status: 'loading', mirrorTried: false };
+      osmMap.tileCache.set(key, entry);
+
+      img.onload = () => {
+        entry.status = 'loaded';
+        osmMap.loadedTilesCount++;
+        updateOsmStatusUI();
+        requestRenderMap();
+      };
+
+      img.onerror = () => {
+        if (!entry.mirrorTried) {
+          // Автоматический фолбэк на зеркальный сервер OpenStreetMap France
+          entry.mirrorTried = true;
+          img.src = `https://a.tile.openstreetmap.fr/osmfr/${z}/${wrappedX}/${y}.png`;
+        } else {
+          entry.status = 'error';
+          osmMap.errorTilesCount++;
+          updateOsmStatusUI();
+        }
+      };
+
+      // Основной официальный сервер тайлов OpenStreetMap
+      img.src = `https://tile.openstreetmap.org/${z}/${wrappedX}/${y}.png`;
+      return entry;
+    }
+
+    function resizeOsmCanvas() {
+      const viewport = document.getElementById('osm-viewport');
+      const canvas = document.getElementById('osm-canvas');
+      if (!viewport || !canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = viewport.getBoundingClientRect();
+      const w = Math.max(300, Math.floor(rect.width));
+      const h = Math.max(260, Math.floor(rect.height));
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+      }
+    }
+
+    function updateDynamicScaleBar(width, height) {
+      const metersPerPx = (156543.03392 * Math.cos((osmMap.centerLat * Math.PI) / 180)) / Math.pow(2, osmMap.zoom);
+      const targetPx = 85;
+      const rawMeters = metersPerPx * targetPx;
+      const niceSteps = [25, 50, 100, 200, 250, 500, 1000, 2000];
+      let chosen = niceSteps[0];
+      for (const s of niceSteps) {
+        if (s <= rawMeters * 1.35) chosen = s;
+      }
+      const barPx = Math.round(chosen / metersPerPx);
+      const labelEl = document.getElementById('scale-bar-label');
+      const lineEl = document.getElementById('scale-bar-line');
+      if (labelEl) labelEl.textContent = chosen >= 1000 ? `${chosen / 1000} км` : `${chosen} м`;
+      if (lineEl) lineEl.style.width = `${Math.max(36, Math.min(150, barPx))}px`;
+    }
+
+    function drawWgs84Grid(ctx, width, height) {
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, width, height);
+
+      const topLeft = screenToLatLon(0, 0, width, height);
+      const bottomRight = screenToLatLon(width, height, width, height);
+
+      const stepLat = osmMap.zoom >= 15 ? 0.002 : 0.005;
+      const stepLon = osmMap.zoom >= 15 ? 0.005 : 0.01;
+
+      const startLat = Math.floor(bottomRight.lat / stepLat) * stepLat;
+      const endLat = Math.ceil(topLeft.lat / stepLat) * stepLat;
+      const startLon = Math.floor(topLeft.lon / stepLon) * stepLon;
+      const endLon = Math.ceil(bottomRight.lon / stepLon) * stepLon;
+
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#94a3b8';
+
+      for (let lat = startLat; lat <= endLat; lat += stepLat) {
+        const p = latLonToScreen(lat, osmMap.centerLon, width, height);
+        ctx.beginPath();
+        ctx.moveTo(0, p.y);
+        ctx.lineTo(width, p.y);
+        ctx.stroke();
+        ctx.fillText(lat.toFixed(3) + '°N', 10, p.y - 4);
+      }
+
+      for (let lon = startLon; lon <= endLon; lon += stepLon) {
+        const p = latLonToScreen(osmMap.centerLat, lon, width, height);
+        ctx.beginPath();
+        ctx.moveTo(p.x, 0);
+        ctx.lineTo(p.x, height);
+        ctx.stroke();
+        ctx.fillText(lon.toFixed(3) + '°E', p.x + 4, 16);
+      }
+
+      // Схематичные транспортные оси города Истра в офлайн-режиме
+      const axes = [
+        [[55.9145, 36.8535], [55.918255, 36.858811], [55.9218, 36.8548]],
+        [[55.9145, 36.8595], [55.917692, 36.862786], [55.919725, 36.864805], [55.92387, 36.86416]],
+        [[55.919637, 36.868835], [55.923615, 36.868288], [55.927716, 36.871527]],
+        [[55.915282, 36.874379], [55.916985, 36.873496], [55.921493, 36.873378]]
+      ];
+      ctx.save();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      axes.forEach(line => {
+        ctx.beginPath();
+        line.forEach(([lat, lon], idx) => {
+          const pt = latLonToScreen(lat, lon, width, height);
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function renderOsmMap() {
+      const canvas = document.getElementById('osm-canvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const width = canvas.width / dpr;
+      const height = canvas.height / dpr;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      // 1. Базовый слой: координатная сетка WGS-84 (служит фоном до загрузки тайлов или в режиме без тайлов)
+      drawWgs84Grid(ctx, width, height);
+
+      // 2. Прямой рендер тайлов OpenStreetMap (EPSG:3857)
+      if (state.layerStyle !== 'wgs84-grid') {
+        const tileZoom = Math.floor(osmMap.zoom);
+        const scaleFactor = Math.pow(2, osmMap.zoom - tileZoom);
+        const renderedTileSize = TILE_SIZE * scaleFactor;
+
+        const centerWorldAtTileZoom = latLonToWorldPx(osmMap.centerLat, osmMap.centerLon, tileZoom);
+        const topLeftWorldX = centerWorldAtTileZoom.x - (width / 2) / scaleFactor;
+        const topLeftWorldY = centerWorldAtTileZoom.y - (height / 2) / scaleFactor;
+        const bottomRightWorldX = centerWorldAtTileZoom.x + (width / 2) / scaleFactor;
+        const bottomRightWorldY = centerWorldAtTileZoom.y + (height / 2) / scaleFactor;
+
+        const minTileX = Math.floor(topLeftWorldX / TILE_SIZE);
+        const maxTileX = Math.floor(bottomRightWorldX / TILE_SIZE);
+        const minTileY = Math.floor(topLeftWorldY / TILE_SIZE);
+        const maxTileY = Math.floor(bottomRightWorldY / TILE_SIZE);
+
+        ctx.save();
+        if (state.layerStyle === 'osm-light') {
+          ctx.filter = 'grayscale(55%) brightness(105%) contrast(92%)';
+        }
+
+        for (let tx = minTileX; tx <= maxTileX; tx++) {
+          for (let ty = minTileY; ty <= maxTileY; ty++) {
+            const tileEntry = getOsmTile(tileZoom, tx, ty);
+            if (tileEntry && tileEntry.status === 'loaded') {
+              const dx = width / 2 + (tx * TILE_SIZE - centerWorldAtTileZoom.x) * scaleFactor;
+              const dy = height / 2 + (ty * TILE_SIZE - centerWorldAtTileZoom.y) * scaleFactor;
+              ctx.drawImage(
+                tileEntry.img,
+                Math.floor(dx),
+                Math.floor(dy),
+                Math.ceil(renderedTileSize),
+                Math.ceil(renderedTileSize)
+              );
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      const filteredPoints = getFilteredPoints();
+      const metersPerPx = (156543.03392 * Math.cos((osmMap.centerLat * Math.PI) / 180)) / Math.pow(2, osmMap.zoom);
+
+      // 3. Режим «Зоны воздействия» (полупрозрачные акустические ореолы в реальном масштабе метров)
+      if (state.displayMode === 'zones') {
+        filteredPoints.forEach(pt => {
+          const st = getNoiseStyle(pt.avg);
+          const pos = latLonToScreen(pt.lat, pt.lon, width, height);
+          const zoneMeters = 85 + Math.max(0, pt.avg - 45) * 2.4;
+          const zonePx = Math.max(16, zoneMeters / metersPerPx);
+
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, zonePx, 0, Math.PI * 2);
+          ctx.fillStyle = st.color + '33';
+          ctx.fill();
+          ctx.lineWidth = 1.25;
+          ctx.strokeStyle = st.color + '80';
+          ctx.stroke();
+        });
+      }
+
+      // 4. Отрисовка 40 точек замеров (обычные точки поверх, выбранная — самой верхней)
+      const sortedForDraw = [...filteredPoints].sort((a, b) => {
+        if (a.id === state.selectedId) return 1;
+        if (b.id === state.selectedId) return -1;
+        if (a.id === osmMap.hoveredId) return 1;
+        if (b.id === osmMap.hoveredId) return -1;
+        return 0;
+      });
+
+      osmMap.screenMarkers = [];
+
+      sortedForDraw.forEach(pt => {
+        const st = getNoiseStyle(pt.avg);
+        const pos = latLonToScreen(pt.lat, pt.lon, width, height);
+        if (pos.x < -60 || pos.x > width + 60 || pos.y < -60 || pos.y > height + 60) return;
+
+        const baseR = getMarkerRadius(pt.max);
+        const isSelected = pt.id === state.selectedId;
+        const isHovered = pt.id === osmMap.hoveredId;
+
+        // Пульсирующее кольцо выделения для выбранной точки
+        if (isSelected) {
+          const pulseR = baseR + 6 + Math.sin(osmMap.pulsePhase) * 3.5;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, pulseR, 0, Math.PI * 2);
+          ctx.fillStyle = st.color + '38';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = st.color;
+          ctx.stroke();
+        } else if (isHovered) {
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, baseR + 5, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
+          ctx.fill();
+        }
+
+        // Основной круг маркера
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, isSelected ? baseR + 1.5 : baseR, 0, Math.PI * 2);
+        ctx.fillStyle = st.color;
+        ctx.fill();
+        ctx.lineWidth = isSelected ? 3 : 2.2;
+        ctx.strokeStyle = isSelected ? '#0F172A' : '#FFFFFF';
+        ctx.stroke();
+
+        // Подписи ID и среднего уровня шума
+        if (state.showLabels || isSelected || isHovered || osmMap.zoom >= 16) {
+          const text = isSelected || isHovered || osmMap.zoom >= 16
+            ? `${pt.id} • ${pt.avg.toFixed(1)}`
+            : pt.id;
+          ctx.font = isSelected || isHovered
+            ? '700 11px "JetBrains Mono", monospace'
+            : '600 10px "JetBrains Mono", monospace';
+
+          const tw = ctx.measureText(text).width;
+          const lx = pos.x + baseR + 6;
+          const ly = pos.y + 3.5;
+
+          ctx.fillStyle = isSelected ? '#0F172A' : 'rgba(255, 255, 255, 0.92)';
+          ctx.beginPath();
+          ctx.roundRect(lx - 4, ly - 10.5, tw + 8, 15, 4);
+          ctx.fill();
+
+          if (!isSelected) {
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = isSelected ? '#FFFFFF' : '#0F172A';
+          ctx.fillText(text, lx, ly);
+        }
+
+        osmMap.screenMarkers.push({
+          id: pt.id,
+          x: pos.x,
+          y: pos.y,
+          r: Math.max(baseR + 5, 12)
+        });
+      });
+
+      updateDynamicScaleBar(width, height);
+      ctx.restore();
+    }
+
+    function requestRenderMap() {
+      if (osmMap.animFrame) cancelAnimationFrame(osmMap.animFrame);
+      osmMap.animFrame = requestAnimationFrame(renderOsmMap);
+    }
+
+    // Плавная анимация пульсации выбранной точки на карте
+    setInterval(() => {
+      osmMap.pulsePhase = (osmMap.pulsePhase + 0.25) % (Math.PI * 2);
+      if (state.selectedId) {
+        requestRenderMap();
+      }
+    }, 80);
+
+    function smoothFlyTo(targetLat, targetLon, targetZoom) {
+      const startLat = osmMap.centerLat;
+      const startLon = osmMap.centerLon;
+      const startZoom = osmMap.zoom;
+      const duration = 420;
+      const startTime = performance.now();
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        osmMap.centerLat = startLat + (targetLat - startLat) * ease;
+        osmMap.centerLon = startLon + (targetLon - startLon) * ease;
+        osmMap.zoom = startZoom + (targetZoom - startZoom) * ease;
+        renderOsmMap();
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function zoomAtPoint(factor, sx, sy) {
+      const canvas = document.getElementById('osm-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const cx = sx !== undefined ? sx : rect.width / 2;
+      const cy = sy !== undefined ? sy : rect.height / 2;
+
+      const beforeGeo = screenToLatLon(cx, cy, rect.width, rect.height);
+      const nextZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, osmMap.zoom + factor));
+      if (nextZoom === osmMap.zoom) return;
+
+      osmMap.zoom = nextZoom;
+      const afterScreen = latLonToScreen(beforeGeo.lat, beforeGeo.lon, rect.width, rect.height);
+      const dx = afterScreen.x - cx;
+      const dy = afterScreen.y - cy;
+
+      const centerWorld = latLonToWorldPx(osmMap.centerLat, osmMap.centerLon, osmMap.zoom);
+      const shiftedCenter = worldPxToLatLon(centerWorld.x + dx, centerWorld.y + dy, osmMap.zoom);
+      osmMap.centerLat = shiftedCenter.lat;
+      osmMap.centerLon = shiftedCenter.lon;
+
+      const readout = document.getElementById('cursor-coords');
+      if (readout) {
+        readout.textContent = `${osmMap.centerLat.toFixed(6)}° N, ${osmMap.centerLon.toFixed(6)}° E • z${osmMap.zoom.toFixed(1)}`;
+      }
+      requestRenderMap();
+    }
+
+    function bindOsmEvents() {
+      const canvas = document.getElementById('osm-canvas');
+      const tooltip = document.getElementById('map-tooltip');
+      if (!canvas) return;
+
+      const hitTestMarker = (x, y) => {
+        for (let i = osmMap.screenMarkers.length - 1; i >= 0; i--) {
+          const m = osmMap.screenMarkers[i];
+          const dx = x - m.x;
+          const dy = y - m.y;
+          if (dx * dx + dy * dy <= m.r * m.r) return m.id;
+        }
+        return null;
+      };
+
+      const updateTooltip = (pt, x, y, rect) => {
+        if (!pt || !tooltip) {
+          if (tooltip) tooltip.classList.add('hidden');
+          return;
+        }
+        const st = getNoiseStyle(pt.avg);
+        tooltip.innerHTML = `
+          <div class="flex items-center justify-between gap-3 mb-1">
+            <span class="font-mono font-bold text-white">Точка ${pt.id}</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold text-white" style="background:${st.color}">${fmt(pt.avg)} дБА</span>
+          </div>
+          <div class="text-[11px] text-slate-300 mb-1">${shortZoneName(pt.zone)}</div>
+          <div class="font-mono text-[10px] text-slate-300">МИН ${fmt(pt.min)} • СР ${fmt(pt.avg)} • МАКС ${fmt(pt.max)}</div>
+        `;
+        tooltip.classList.remove('hidden');
+        const left = Math.min(rect.width - 230, Math.max(10, x + 14));
+        const top = Math.min(rect.height - 90, Math.max(10, y - 14));
+        tooltip.style.left = left + 'px';
+        tooltip.style.top = top + 'px';
+      };
+
+      // Mouse pan & hover
+      canvas.addEventListener('mousedown', e => {
+        const rect = canvas.getBoundingClientRect();
+        osmMap.dragging = true;
+        osmMap.dragMoved = false;
+        osmMap.dragStartX = e.clientX - rect.left;
+        osmMap.dragStartY = e.clientY - rect.top;
+        osmMap.dragStartCenterPx = latLonToWorldPx(osmMap.centerLat, osmMap.centerLon, osmMap.zoom);
+        canvas.classList.add('dragging');
+      });
+
+      window.addEventListener('mousemove', e => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        if (osmMap.dragging && osmMap.dragStartCenterPx) {
+          const dx = x - osmMap.dragStartX;
+          const dy = y - osmMap.dragStartY;
+          if (Math.hypot(dx, dy) > 3) osmMap.dragMoved = true;
+
+          const newCenter = worldPxToLatLon(
+            osmMap.dragStartCenterPx.x - dx,
+            osmMap.dragStartCenterPx.y - dy,
+            osmMap.zoom
+          );
+          osmMap.centerLat = Math.max(55.88, Math.min(55.96, newCenter.lat));
+          osmMap.centerLon = Math.max(36.80, Math.min(36.93, newCenter.lon));
+          if (tooltip) tooltip.classList.add('hidden');
+          requestRenderMap();
+          return;
+        }
+
+        if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+          const geo = screenToLatLon(x, y, rect.width, rect.height);
+          const readout = document.getElementById('cursor-coords');
+          if (readout) {
+            readout.textContent = `${geo.lat.toFixed(6)}° N, ${geo.lon.toFixed(6)}° E • z${osmMap.zoom.toFixed(1)}`;
+          }
+
+          const hitId = hitTestMarker(x, y);
+          if (hitId !== osmMap.hoveredId) {
+            osmMap.hoveredId = hitId;
+            canvas.style.cursor = hitId ? 'pointer' : 'grab';
+            requestRenderMap();
+          }
+          const pt = hitId ? NOISE_POINTS.find(p => p.id === hitId) : null;
+          updateTooltip(pt, x, y, rect);
+        } else if (tooltip) {
+          tooltip.classList.add('hidden');
+        }
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!osmMap.dragging) return;
+        osmMap.dragging = false;
+        canvas.classList.remove('dragging');
+      });
+
+      canvas.addEventListener('click', e => {
+        if (osmMap.dragMoved) {
+          osmMap.dragMoved = false;
+          return;
+        }
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const hitId = hitTestMarker(x, y);
+        if (hitId) {
+          selectPoint(hitId, false, true);
+        }
+      });
+
+      // Zoom колесом мыши к курсору
+      canvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const delta = e.deltaY < 0 ? 0.65 : -0.65;
+        zoomAtPoint(delta, x, y);
+      }, { passive: false });
+
+      // Touch pan для мобильных устройств
+      canvas.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) return;
+        const rect = canvas.getBoundingClientRect();
+        const t = e.touches[0];
+        osmMap.dragging = true;
+        osmMap.dragMoved = false;
+        osmMap.dragStartX = t.clientX - rect.left;
+        osmMap.dragStartY = t.clientY - rect.top;
+        osmMap.dragStartCenterPx = latLonToWorldPx(osmMap.centerLat, osmMap.centerLon, osmMap.zoom);
+      }, { passive: true });
+
+      canvas.addEventListener('touchmove', e => {
+        if (!osmMap.dragging || e.touches.length !== 1) return;
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        const t = e.touches[0];
+        const x = t.clientX - rect.left;
+        const y = t.clientY - rect.top;
+        const dx = x - osmMap.dragStartX;
+        const dy = y - osmMap.dragStartY;
+        if (Math.hypot(dx, dy) > 4) osmMap.dragMoved = true;
+
+        const newCenter = worldPxToLatLon(
+          osmMap.dragStartCenterPx.x - dx,
+          osmMap.dragStartCenterPx.y - dy,
+          osmMap.zoom
+        );
+        osmMap.centerLat = Math.max(55.88, Math.min(55.96, newCenter.lat));
+        osmMap.centerLon = Math.max(36.80, Math.min(36.93, newCenter.lon));
+        requestRenderMap();
+      }, { passive: false });
+
+      canvas.addEventListener('touchend', e => {
+        osmMap.dragging = false;
+        if (!osmMap.dragMoved && e.changedTouches.length === 1) {
+          const rect = canvas.getBoundingClientRect();
+          const t = e.changedTouches[0];
+          const hitId = hitTestMarker(t.clientX - rect.left, t.clientY - rect.top);
+          if (hitId) selectPoint(hitId, false, true);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        resizeOsmCanvas();
+        requestRenderMap();
+      });
+    }
+
+    // =========================================================================
+    // 4. ФИЛЬТРАЦИЯ, КАРТОЧКА ТОЧКИ, РЕЕСТР И АНАЛИТИКА
+    // =========================================================================
+    function getFilteredPoints() {
+      const q = state.search.trim().toLowerCase();
+      return NOISE_POINTS.filter(pt => {
+        if (state.zone !== 'all' && pt.zone !== state.zone) return false;
+        if (state.pdu === 'norm' && !pt.isNorm) return false;
+        if (state.pdu === 'exceed' && pt.isNorm) return false;
+        if (q) {
+          const hay = `${pt.id} ${pt.lat.toFixed(6)} ${pt.lon.toFixed(6)} ${pt.zone} ${pt.time}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderSelectedPointCard(id) {
+      const card = document.getElementById('selected-point-card');
+      if (!card) return;
+      const pt = NOISE_POINTS.find(p => p.id === id) || NOISE_POINTS[0];
+      const st = getNoiseStyle(pt.avg);
+      const diffPdu = Number((pt.avg - 55.0).toFixed(1));
+
+      // Позиции на шкале 30..105 дБА
+      const pct = val => Math.max(0, Math.min(100, ((val - 30) / 75) * 100));
+      const minPct = pt.min !== null ? pct(pt.min) : pct(pt.avg - 8);
+      const avgPct = pct(pt.avg);
+      const maxPct = pct(pt.max);
+      const pduPct = pct(55);
+
+      const pduBadge = pt.isNorm
+        ? `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-[#16A34A] border border-emerald-200">✓ В пределах дневного ПДУ (${fmt(Math.abs(diffPdu))} дБА запас)</span>`
+        : `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-[#DC2626] border border-rose-200">! Превышение дневного ПДУ (+${fmt(diffPdu)} дБА)</span>`;
+
+      card.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center font-mono font-extrabold text-white text-sm shadow-sm shrink-0" style="background:${st.color}">
+              ${pt.id}
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-base font-extrabold text-[#0F172A]">Опорная точка ${pt.id}</h3>
+                <span class="text-xs font-mono text-slate-500">${pt.lat.toFixed(6)}° N, ${pt.lon.toFixed(6)}° E</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-0.5">${pt.zone} • <span class="text-slate-400">${pt.time}</span></p>
+            </div>
+          </div>
+          <div>${pduBadge}</div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-3.5">
+          <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
+            <div class="text-[10px] font-semibold uppercase text-slate-400">Минимум (МИН)</div>
+            <div class="text-base font-extrabold font-mono text-slate-800 mt-0.5">${fmt(pt.min)} <span class="text-xs font-normal text-slate-500">дБА</span></div>
+          </div>
+          <div class="rounded-xl p-2.5 border" style="background:${st.bgSoft}; border-color:${st.color}44">
+            <div class="text-[10px] font-semibold uppercase" style="color:${st.textDark}">Средний (СР)</div>
+            <div class="text-base font-extrabold font-mono mt-0.5" style="color:${st.textDark}">${fmt(pt.avg)} <span class="text-xs font-normal">дБА</span></div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
+            <div class="text-[10px] font-semibold uppercase text-slate-400">Пик (МАКС)</div>
+            <div class="text-base font-extrabold font-mono text-[#DC2626] mt-0.5">${fmt(pt.max)} <span class="text-xs font-normal text-slate-500">дБА</span></div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
+            <div class="text-[10px] font-semibold uppercase text-slate-400">Импульс (МАКС−СР)</div>
+            <div class="text-base font-extrabold font-mono text-[#0284C7] mt-0.5">+${fmt(pt.impulse)} <span class="text-xs font-normal text-slate-500">дБА</span></div>
+          </div>
+        </div>
+
+        <!-- Мини-шкала диапазона МИН / СР / МАКС и порога СанПиН 55 дБА -->
+        <div>
+          <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1.5">
+            <span>Акустический профиль точки (шкала 30–105 дБА)</span>
+            <span class="font-mono text-[#0284C7] font-semibold">ПДУ СанПиН: 55,0 дБА</span>
+          </div>
+          <div class="relative h-3 rounded-full bg-slate-100 border border-slate-200 overflow-visible">
+            <!-- Отрезок от МИН до МАКС -->
+            <div class="absolute top-0 bottom-0 rounded-full opacity-35" style="left:${minPct}%; width:${Math.max(2, maxPct - minPct)}%; background:${st.color}"></div>
+            <!-- Маркер ПДУ 55 дБА -->
+            <div class="absolute -top-1.5 -bottom-1.5 w-0.5 bg-[#0284C7] z-10" style="left:${pduPct}%" title="Дневной ПДУ: 55 дБА"></div>
+            <!-- Точка СР -->
+            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-2 border-white shadow" style="left:${avgPct}%; background:${st.color}" title="Средний уровень: ${fmt(pt.avg)} дБА"></div>
+            <!-- Точка МАКС -->
+            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#DC2626] border border-white" style="left:${maxPct}%" title="Максимум: ${fmt(pt.max)} дБА"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTable(filtered) {
+      const tbody = document.getElementById('points-tbody');
+      if (!tbody) return;
+
+      const sorted = [...filtered].sort((a, b) => {
+        let va = a[state.sortKey];
+        let vb = b[state.sortKey];
+        if (va === null) va = -999;
+        if (vb === null) vb = -999;
+        if (typeof va === 'string') {
+          return state.sortDir === 'asc' ? va.localeCompare(vb, 'ru') : vb.localeCompare(va, 'ru');
+        }
+        return state.sortDir === 'asc' ? va - vb : vb - va;
+      });
+
+      if (sorted.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 px-4 text-center text-slate-400">По выбранным фильтрам точек не найдено</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = sorted.map(pt => {
+        const st = getNoiseStyle(pt.avg);
+        const isSelected = pt.id === state.selectedId;
+        const rowClass = isSelected
+          ? 'bg-sky-50/90 font-semibold'
+          : 'hover:bg-slate-50';
+
+        return `
+          <tr data-id="${pt.id}" class="${rowClass} cursor-pointer transition-colors">
+            <td class="py-2.5 px-3 font-mono font-bold text-slate-900 whitespace-nowrap">
+              <span class="inline-block w-2 h-2 rounded-full mr-1.5" style="background:${st.color}"></span>${pt.id}
+            </td>
+            <td class="py-2.5 px-2.5 text-slate-600 whitespace-nowrap">${shortZoneName(pt.zone)}</td>
+            <td class="py-2.5 px-2 font-mono text-right text-slate-500">${fmt(pt.min)}</td>
+            <td class="py-2.5 px-2 font-mono text-right font-bold" style="color:${st.textDark}">
+              <span class="px-1.5 py-0.5 rounded" style="background:${st.bgSoft}">${fmt(pt.avg)}</span>
+            </td>
+            <td class="py-2.5 px-2 font-mono text-right text-slate-700">${fmt(pt.max)}</td>
+            <td class="py-2.5 px-3 font-mono text-right text-[#0284C7]">+${fmt(pt.impulse)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('tr[data-id]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const id = tr.getAttribute('data-id');
+          selectPoint(id, true, false);
+        });
+      });
+    }
+
+    function selectPoint(id, flyMap = false, scrollTable = false) {
+      const pt = NOISE_POINTS.find(p => p.id === id);
+      if (!pt) return;
+      state.selectedId = id;
+      renderSelectedPointCard(id);
+      renderTable(getFilteredPoints());
+      requestRenderMap();
+
+      if (flyMap) {
+        smoothFlyTo(pt.lat, pt.lon, Math.max(osmMap.zoom, 16));
+      }
+      if (scrollTable) {
+        const row = document.querySelector(`#points-tbody tr[data-id="${id}"]`);
+        if (row) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function renderAll() {
+      const filtered = getFilteredPoints();
+      document.getElementById('visible-count').textContent = filtered.length;
+      renderTable(filtered);
+      requestRenderMap();
+    }
+
+    function renderZonesSVGChart() {
+      const container = document.getElementById('zones-chart-container');
+      if (!container) return;
+
+      const zonesData = [
+        { label: 'Внутриквартальные / рекр.', count: 11, min: 39.1, avg: 49.6, max: 75.1 },
+        { label: 'Переходная / второстеп.', count: 13, min: 44.5, avg: 58.2, max: 81.0 },
+        { label: 'Городские улицы / перекр.', count: 12, min: 52.3, avg: 65.9, max: 82.1 },
+        { label: 'Магистрали и трассы', count: 4, min: 58.2, avg: 73.2, max: 88.0 }
+      ];
+
+      const W = 640;
+      const H = 265;
+      const padL = 42;
+      const padR = 16;
+      const padT = 26;
+      const padB = 46;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxVal = 100;
+      const yPos = val => padT + plotH - (val / maxVal) * plotH;
+
+      let gridLines = '';
+      [0, 20, 40, 60, 80, 100].forEach(tick => {
+        const y = yPos(tick);
+        gridLines += `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-width="1" />
+          <text x="${padL - 8}" y="${y + 3.5}" text-anchor="end" font-size="10" font-family="JetBrains Mono, monospace" fill="#64748B">${tick}</text>
+        `;
+      });
+
+      const groupW = plotW / zonesData.length;
+      const barW = 24;
+      let barsSvg = '';
+
+      zonesData.forEach((z, idx) => {
+        const cx = padL + groupW * idx + groupW / 2;
+        const metrics = [
+          { val: z.min, color: '#16A34A', offset: -barW - 4 },
+          { val: z.avg, color: '#EA580C', offset: 0 },
+          { val: z.max, color: '#DC2626', offset: barW + 4 }
+        ];
+
+        metrics.forEach(m => {
+          const bx = cx + m.offset - barW / 2;
+          const by = yPos(m.val);
+          const bh = padT + plotH - by;
+          barsSvg += `
+            <rect x="${bx}" y="${by}" width="${barW}" height="${bh}" rx="4" fill="${m.color}" opacity="0.9" />
+            <text x="${bx + barW / 2}" y="${by - 5}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0F172A">${m.val.toFixed(1)}</text>
+          `;
+        });
+
+        barsSvg += `
+          <text x="${cx}" y="${H - 22}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E293B">${z.label}</text>
+          <text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono, monospace" fill="#64748B">(n = ${z.count})</text>
+        `;
+      });
+
+      const pduY = yPos(55);
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[500px]">
+          ${gridLines}
+          ${barsSvg}
+          <line x1="${padL}" y1="${pduY}" x2="${W - padR}" y2="${pduY}" stroke="#0284C7" stroke-width="2" stroke-dasharray="6 4" />
+          <rect x="${W - padR - 138}" y="${pduY - 18}" width="136" height="15" rx="4" fill="#EFF6FF" />
+          <text x="${W - padR - 70}" y="${pduY - 7.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0284C7">ПДУ СанПиН: 55 дБА</text>
+          <g transform="translate(${padL}, 8)">
+            <rect x="0" y="0" width="10" height="10" rx="2" fill="#16A34A" />
+            <text x="14" y="9" font-size="10" fill="#475569">Средний МИН</text>
+            <rect x="105" y="0" width="10" height="10" rx="2" fill="#EA580C" />
+            <text x="119" y="9" font-size="10" fill="#475569">Средний СР</text>
+            <rect x="200" y="0" width="10" height="10" rx="2" fill="#DC2626" />
+            <text x="214" y="9" font-size="10" fill="#475569">Средний МАКС</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function exportFilteredCSV() {
+      const rows = getFilteredPoints();
+      const header = ['Код точки', 'Широта (N)', 'Долгота (E)', 'Функциональная зона', 'МИН (дБА)', 'СР (дБА)', 'МАКС (дБА)', 'Разрыв МАКС-СР (дБА)', 'Оценка ПДУ (55 дБА)', 'Время замера'];
+      const lines = [header.join(';')];
+
+      rows.forEach(pt => {
+        lines.push([
+          pt.id,
+          pt.lat.toFixed(6),
+          pt.lon.toFixed(6),
+          `"${pt.zone}"`,
+          pt.min !== null ? pt.min.toFixed(1).replace('.', ',') : '',
+          pt.avg.toFixed(1).replace('.', ','),
+          pt.max.toFixed(1).replace('.', ','),
+          pt.impulse.toFixed(1).replace('.', ','),
+          pt.isNorm ? 'Норма' : 'Превышение',
+          `"${pt.time}"`
+        ].join(';'));
+      });
+
+      const csvContent = '\uFEFF' + lines.join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Istra_Noise_Map_${rows.length}_points.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Экспортировано точек в CSV: ${rows.length}`);
+    }
+
+    // =========================================================================
+    // 5. ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      resizeOsmCanvas();
+      bindOsmEvents();
+      renderSelectedPointCard(state.selectedId);
+      renderZonesSVGChart();
+      renderAll();
+
+      // Кнопки режимов отображения
+      const btnPoints = document.getElementById('mode-points');
+      const btnZones = document.getElementById('mode-zones');
+      btnPoints.addEventListener('click', () => {
+        state.displayMode = 'points';
+        btnPoints.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
+        btnZones.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        requestRenderMap();
+      });
+
+      btnZones.addEventListener('click', () => {
+        state.displayMode = 'zones';
+        btnZones.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
+        btnPoints.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        requestRenderMap();
+      });
+
+      // Подписи ID
+      const btnLabels = document.getElementById('toggle-labels-btn');
+      btnLabels.addEventListener('click', () => {
+        state.showLabels = !state.showLabels;
+        btnLabels.textContent = `Подписи ID: ${state.showLabels ? 'ВКЛ' : 'ВЫКЛ'}`;
+        btnLabels.className = state.showLabels
+          ? 'px-3 py-2 rounded-xl bg-sky-50 text-[#0284C7] border border-sky-200 text-xs font-semibold transition'
+          : 'px-3 py-2 rounded-xl bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold transition';
+        requestRenderMap();
+      });
+
+      // Переключатель слоёв OpenStreetMap
+      document.getElementById('osm-layer-select').addEventListener('change', e => {
+        state.layerStyle = e.target.value;
+        updateOsmStatusUI();
+        requestRenderMap();
+      });
+
+      // Кнопки масштаба и сброса вида
+      document.getElementById('zoom-in-btn').addEventListener('click', () => zoomAtPoint(1));
+      document.getElementById('zoom-out-btn').addEventListener('click', () => zoomAtPoint(-1));
+      document.getElementById('fit-bounds-btn').addEventListener('click', () => {
+        smoothFlyTo(INITIAL_CENTER.lat, INITIAL_CENTER.lon, INITIAL_ZOOM);
+      });
+      document.getElementById('reset-view-btn').addEventListener('click', () => {
+        smoothFlyTo(INITIAL_CENTER.lat, INITIAL_CENTER.lon, INITIAL_ZOOM);
+      });
+
+      // Фильтры
+      document.getElementById('filter-zone').addEventListener('change', e => {
+        state.zone = e.target.value;
+        renderAll();
+      });
+      document.getElementById('filter-pdu').addEventListener('change', e => {
+        state.pdu = e.target.value;
+        renderAll();
+      });
+      document.getElementById('filter-search').addEventListener('input', e => {
+        state.search = e.target.value;
+        renderAll();
+      });
+
+      // Сортировка столбцов таблицы
+      document.querySelectorAll('thead th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.getAttribute('data-sort');
+          if (state.sortKey === key) {
+            state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.sortKey = key;
+            state.sortDir = key === 'id' || key === 'zone' ? 'asc' : 'desc';
+          }
+          renderTable(getFilteredPoints());
+        });
+      });
+
+      // Экспорт CSV
+      document.getElementById('export-csv-btn').addEventListener('click', exportFilteredCSV);
+    });
+  </script>
 </body>
 </html>
